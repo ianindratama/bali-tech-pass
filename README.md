@@ -1,52 +1,44 @@
 # Bali Tech Pass — DevFest Bali 2026 Starter Kit
 
-Reference starter repository for the DevFest Bali 2026 session:
-**"Specs in Docs, QA in Sheets, Code in Git: Bridging the Gap with Workspace MCP & Antigravity 2.0"**.
+Starter project for the workshop **"Specs in Docs, QA in Sheets, Code in Git: Bridging the Gap with Workspace MCP & Antigravity 2.0"**.
 
-## Prerequisites
+You connect an AI agent to Google Docs and Google Sheets, let it build a feature from a real spec, try to break it, then turn the workflow into a reusable skill.
 
-- **Node.js `22.18+`** (runs TypeScript natively via `node --test`—zero `npm install` and zero outbound network needed inside the Terminal Sandbox)
-- **Google Antigravity 2.0** (Antigravity App or `agy` CLI)
-- A personal Google account *(use a dedicated spare personal `@gmail.com` for workshops/demos—no Google Cloud Billing required under Google Workspace MCP's free Standard Tier)*
+**Start here: [WORKSHOP.md](WORKSHOP.md)**
 
-## Quick Start (Local Codebase)
+## What you need
 
-```bash
-npm test
-```
+| Tool | Check |
+|---|---|
+| **Antigravity App** (Antigravity 2.0) | Opens and you are signed in |
+| **Node.js 22.18 or newer** | `node -v` |
+| **Git** | `git --version` |
+| **A personal Gmail account** | Campus and company accounts may block the setup |
+| **A GitHub account** | Needed for your own copy of this project |
 
-Baseline `main` supports only `EARLYBIRD` (10% off) with 3 passing unit tests (`<100ms`). The live workflow implements `STUDENT_BALI` and `COMMUNITY_GROUP` from a live Google Doc PRD and verifies every case against a Google Sheets QA Matrix.
+There is nothing to `npm install`. Run `npm test` and you should see 3 passing tests.
 
-### Recreate the Demo Google Doc & Sheet (~1 min)
-- **PRD Google Doc:** Create a Google Doc titled `PRD: DevFest Bali Student & Community Group Promo` and paste [`fixtures/prd-google-doc.md`](fixtures/prd-google-doc.md).
-- **QA Google Sheet:** Create a Google Sheet titled `QA Matrix: Promo Engine v2` and import [`fixtures/qa-matrix.csv`](fixtures/qa-matrix.csv) (**File → Import → Upload**, replace current sheet).
+## What is inside
 
-### Run the Reusable Team Playbook (`/spec-to-ship`)
-Open this repo in Antigravity App (with **Request Review** preset) and invoke the committed skill [`.agents/skills/spec-to-ship/SKILL.md`](.agents/skills/spec-to-ship/SKILL.md):
-```text
-/spec-to-ship PRD documentId=<PRD_DOCUMENT_ID> QA spreadsheetId=<QA_SPREADSHEET_ID>
-```
+| Path | What it is |
+|---|---|
+| `src/`, `tests/` | A small ticket-pricing app in TypeScript |
+| `AGENTS.md` | Rules the agent always follows in this project |
+| `labs/` | Helper scripts for the labs, including the guard you turn on in Lab 3 |
+| `fixtures/` | Offline copies of the PRD and test cases |
+| `mcp_config.example.json` | MCP server settings without real credentials |
 
-## Connect Official Google Workspace MCP Servers (~2 min, Personal Mode)
+## Branches
 
-1. Open Google Cloud's 1-page **Personal mode onboarding** signed into your sandbox Google account:
-   ```text
-   https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true
-   ```
-2. Leave **Create a new project** selected, verify **Web application** and **"Use this client for an AI-powered agent"** are checked, and add Authorized Redirect URI:
-   ```text
-   https://antigravity.google/oauth-callback
-   ```
-3. Copy `mcp_config.example.json` to `~/.gemini/config/mcp_config.json` and fill in your `clientId` and `clientSecret` *(never commit real credentials or downloaded `client_secret_*.json` files!)*.
-4. In Antigravity App (**Plugins → Installed → MCP Servers**, Software Engineering layout), authenticate both servers using **least-privilege granular consent** *(all permission checkboxes start unchecked by default)*:
-   - **`gws-docs`**: check **only** `See all your Google Docs documents` (read-only).
-   - **`gws-sheets`**: check `See, edit, create, and delete all your Google Sheets spreadsheets`.
+| Branch | Project state |
+|---|---|
+| `main` | Start of the workshop |
+| `lab-3-start` | Student promo finished |
+| `lab-4-start` | Student promo finished, guard on |
+| `final` | Everything finished, including the skill |
 
-## Security Guardrails Included
+## Know the limits
 
-- **Host vs. Shell Trust Boundary (Remote Workspace MCP):** OAuth tokens stay inside Antigravity's trusted host (`HIDDEN` from shell commands inside the Terminal Sandbox), while the sandbox stays offline (`HTTP 403` on unapproved domains).
-- **Least-Privilege Docs Access:** Read-only OAuth scope + `"enabledTools": ["read_doc"]` + `PreToolUse` hook denial of `gws-docs/update_doc`.
-- **Dual-Layer Human-in-the-Loop (HITL):** Under Antigravity's **Request Review** preset, mutating Google Sheets triggers both Antigravity's local `Ask` prompt and Google Workspace's server-side **MCP Form Elicitation**.
-- **Team-Portable Fail-Closed `PreToolUse` Hook:** `.agents/hooks.json` runs `node ./scripts/secret-guard.mjs` (relative to `.agents/`) and traps errors to exit `0` with `{"decision":"deny"}`, blocking `.env*`, `internal-partner-rates.json`, and credential files across both agent file tools and shell commands.
-
-> **Production / Team Hardening Note:** Personal mode restricts OAuth sign-in to the single creating personal Google Account. For multi-user engineering teams, graduate to **Manual / Workspace Internal** GCP setup with strictly enabled APIs (`docs`, `docsmcp`, `sheets`, `sheetsmcp`), Google Workspace Admin policies, and Cloud Model Armor.
+- **The guard is one layer, not a wall.** It blocks known secret file names. Commands that hide the name, such as wildcards, can get past it. Lab 3 shows this on purpose.
+- **The Google Cloud setup here is for one person.** It uses Personal mode, where only the account that created the project can sign in. Teams should use a Manual or Internal setup with their own OAuth policies.
+- **Finished experimenting?** Remove the app's access at <https://myaccount.google.com/connections>, and delete the downloaded `client_secret*.json` file.
