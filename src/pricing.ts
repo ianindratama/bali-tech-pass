@@ -49,6 +49,16 @@ export function calculateQuote(input: QuoteInput): QuoteResult {
     };
   }
 
+  if (codes.length > 1) {
+    return {
+      subtotal,
+      discountAmount: 0,
+      finalPrice: subtotal,
+      appliedPromo: null,
+      status: "REJECTED_STACKING",
+    };
+  }
+
   const [code] = codes;
 
   if (code === "EARLYBIRD") {
@@ -79,6 +89,27 @@ export function calculateQuote(input: QuoteInput): QuoteResult {
       finalPrice: subtotal - discountAmount,
       appliedPromo: "STUDENT_BALI",
       status: "VALID",
+    };
+  }
+
+  if (code === "COMMUNITY_GROUP") {
+    if (input.quantity < 3) {
+      return {
+        subtotal,
+        discountAmount: 0,
+        finalPrice: subtotal,
+        appliedPromo: null,
+        status: "REJECTED_MIN_QTY",
+      };
+    }
+    const discountedTickets = Math.min(input.quantity, 5);
+    const discountAmount = Math.round(discountedTickets * input.basePrice * 0.15);
+    return {
+      subtotal,
+      discountAmount,
+      finalPrice: subtotal - discountAmount,
+      appliedPromo: "COMMUNITY_GROUP",
+      status: input.quantity > 5 ? "CAPPED_AT_5" : "VALID",
     };
   }
 

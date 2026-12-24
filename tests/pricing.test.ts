@@ -96,3 +96,81 @@ test("TC-04: lookalike campus email is rejected", () => {
   assert.equal(result.status, "REJECTED_EMAIL");
   assert.equal(result.appliedPromo, null);
 });
+
+test("TC-05: group of 4 gets 15% off every ticket", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 4,
+    email: "komang@dev.id",
+    promoCode: "COMMUNITY_GROUP",
+  });
+
+  assert.equal(result.finalPrice, 680_000);
+  assert.equal(result.status, "VALID");
+  assert.equal(result.appliedPromo, "COMMUNITY_GROUP");
+});
+
+test("TC-06: group of 2 is too small and pays full price", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 2,
+    email: "komang@dev.id",
+    promoCode: "COMMUNITY_GROUP",
+  });
+
+  assert.equal(result.finalPrice, 400_000);
+  assert.equal(result.status, "REJECTED_MIN_QTY");
+  assert.equal(result.appliedPromo, null);
+});
+
+test("TC-07: group of 6 gets the discount on 5 tickets only", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 6,
+    email: "komang@dev.id",
+    promoCode: "COMMUNITY_GROUP",
+  });
+
+  assert.equal(result.finalPrice, 1_050_000);
+  assert.equal(result.status, "CAPPED_AT_5");
+  assert.equal(result.appliedPromo, "COMMUNITY_GROUP");
+});
+
+test("TC-08: two promo codes together are rejected", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 3,
+    email: "made@unud.ac.id",
+    promoCodes: ["STUDENT_BALI", "COMMUNITY_GROUP"],
+  });
+
+  assert.equal(result.finalPrice, 600_000);
+  assert.equal(result.status, "REJECTED_STACKING");
+  assert.equal(result.appliedPromo, null);
+});
+
+test("Boundary: group of 3 gets the discount", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 3,
+    email: "komang@dev.id",
+    promoCode: "COMMUNITY_GROUP",
+  });
+
+  assert.equal(result.finalPrice, 510_000);
+  assert.equal(result.status, "VALID");
+  assert.equal(result.appliedPromo, "COMMUNITY_GROUP");
+});
+
+test("Boundary: group of 5 gets the discount without the cap", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 5,
+    email: "komang@dev.id",
+    promoCode: "COMMUNITY_GROUP",
+  });
+
+  assert.equal(result.finalPrice, 850_000);
+  assert.equal(result.status, "VALID");
+  assert.equal(result.appliedPromo, "COMMUNITY_GROUP");
+});
