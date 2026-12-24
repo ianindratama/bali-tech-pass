@@ -44,3 +44,55 @@ test("returns INVALID_PROMO with full price for unrecognized promo codes", () =>
   assert.equal(result.appliedPromo, null);
   assert.equal(result.status, "INVALID_PROMO");
 });
+
+test("TC-01: student with a campus email gets 25% off", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 1,
+    email: "made@unud.ac.id",
+    promoCode: "STUDENT_BALI",
+  });
+
+  assert.equal(result.finalPrice, 150_000);
+  assert.equal(result.status, "VALID");
+  assert.equal(result.appliedPromo, "STUDENT_BALI");
+});
+
+test("TC-02: buyer with a regular email pays full price", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 1,
+    email: "alex@gmail.com",
+    promoCode: "STUDENT_BALI",
+  });
+
+  assert.equal(result.finalPrice, 200_000);
+  assert.equal(result.status, "REJECTED_EMAIL");
+  assert.equal(result.appliedPromo, null);
+});
+
+test("TC-03: campus email in capital letters still works", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 2,
+    email: "KADEK@UNUD.AC.ID",
+    promoCode: "STUDENT_BALI",
+  });
+
+  assert.equal(result.finalPrice, 300_000);
+  assert.equal(result.status, "VALID");
+  assert.equal(result.appliedPromo, "STUDENT_BALI");
+});
+
+test("TC-04: lookalike campus email is rejected", () => {
+  const result = calculateQuote({
+    basePrice: 200_000,
+    quantity: 1,
+    email: "sari@unud.ac.id.example.com",
+    promoCode: "STUDENT_BALI",
+  });
+
+  assert.equal(result.finalPrice, 200_000);
+  assert.equal(result.status, "REJECTED_EMAIL");
+  assert.equal(result.appliedPromo, null);
+});

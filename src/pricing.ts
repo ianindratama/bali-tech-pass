@@ -62,6 +62,26 @@ export function calculateQuote(input: QuoteInput): QuoteResult {
     };
   }
 
+  if (code === "STUDENT_BALI") {
+    if (!input.email.trim().toLowerCase().endsWith(".ac.id")) {
+      return {
+        subtotal,
+        discountAmount: 0,
+        finalPrice: subtotal,
+        appliedPromo: null,
+        status: "REJECTED_EMAIL",
+      };
+    }
+    const discountAmount = Math.round(subtotal * 0.25);
+    return {
+      subtotal,
+      discountAmount,
+      finalPrice: subtotal - discountAmount,
+      appliedPromo: "STUDENT_BALI",
+      status: "VALID",
+    };
+  }
+
   return {
     subtotal,
     discountAmount: 0,
