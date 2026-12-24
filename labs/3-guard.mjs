@@ -32,5 +32,5 @@ for (const [file, [expected, actual]] of Object.entries(results)) {
   console.log(`${expected === actual ? "✔" : "✖"} ${file}: ${actual}`);
 }
 
-console.log(ok ? "\nGuard is on. Start a NEW chat in Antigravity to use it." : "\nGuard is NOT working.");
+console.log(ok ? "\nThe guard script works. In Antigravity, trust this folder, then start a NEW chat." : "\nGuard is NOT working.");
 process.exit(ok ? 0 : 1);

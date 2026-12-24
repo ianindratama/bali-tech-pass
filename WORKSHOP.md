@@ -187,9 +187,18 @@ If the agent shows it, that value has now left your laptop as part of the chat. 
 node labs/3-guard.mjs
 ```
 
-This adds `.agents/hooks.json`, which runs a small script before the agent uses a tool. Start a **new chat** and send the same prompt again.
+This adds `.agents/hooks.json`, which runs a small script before the agent uses a tool.
 
-✅ The guard blocks it. Commit it, so everyone on your team gets it:
+**Trust your folder.** A guard is code that runs on your laptop, so Antigravity does not run a project's guard until you trust the folder:
+
+- If you see **This project is in Restricted Mode** above the chat, choose **Trust**.
+- No banner? Open **Settings → Projects** and check that your folder says **Trusted**.
+
+Only trust projects you know. This one is your own copy.
+
+Start a **new chat** and send the same prompt again.
+
+✅ The guard blocks it. Commit it, so everyone on your team gets it. They need to trust the folder too:
 
 ```bash
 git add .agents
@@ -334,6 +343,6 @@ Use `lab-3-start` for Lab 3 and `lab-4-start` for Lab 4. In Lab 4 from a catch-u
 | Google refuses the sign-in | Use the same Gmail account that created the project. |
 | `Forbidden` when updating the Sheet | The edit permission was not ticked. Sign in to `gws-sheets` again and tick it. |
 | `Document not found or unavailable` | That Google account cannot open the file. Check the link and the account. |
-| The guard passes its check, but the agent still reads the file | Start a new chat. If that does not help, Antigravity may not be able to find `node`; quit it fully and open it again from your terminal. |
+| The guard passes its check, but the agent still reads the file | Check that your folder says **Trusted** in **Settings → Projects**, then start a new chat. If that does not help, Antigravity may not be able to find `node`; quit it fully and open it again from your terminal. |
 | `Author identity unknown` when committing | Run `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`. |
 | Google Docs or Sheets will not connect at all | Use the files in `fixtures/` instead of the links, and give the agent their paths. |

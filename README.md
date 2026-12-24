@@ -41,4 +41,15 @@ There is nothing to `npm install`. Run `npm test` and you should see 3 passing t
 
 - **The guard is one layer, not a wall.** It blocks known secret file names. Commands that hide the name, such as wildcards, can get past it. Lab 3 shows this on purpose.
 - **The Google Cloud setup here is for one person.** It uses Personal mode, where only the account that created the project can sign in. Teams should use a Manual or Internal setup with their own OAuth policies.
-- **Finished experimenting?** Remove the app's access at <https://myaccount.google.com/connections>, and delete the downloaded `client_secret*.json` file.
+- **The guard only runs in a folder you trust.** After cloning, check **Settings → Projects** in Antigravity.
+
+## Clean up
+
+Finished experimenting? `labs/1-connect.mjs` copied your client secret into Antigravity's config, so deleting the download alone is not enough.
+
+1. **Remove the access.** Open <https://myaccount.google.com/connections> and remove the app you created.
+2. **Remove the servers.** In Antigravity, open **Plugins → Installed → MCP Servers** and delete `gws-docs` and `gws-sheets`. Then check that both are gone from `~/.gemini/config/mcp_config.json`. Keep the file itself if you use other servers.
+3. **Delete the leftover copies of the secret:** the downloaded `client_secret*.json`, and `~/.gemini/config/mcp_config.json.bak` if it exists.
+4. **Delete the Google Cloud project you created for this workshop** at <https://console.cloud.google.com/cloud-resource-manager>. Check the name first. It stops working immediately, and you can restore it for 30 days.
+
+On Windows, `~` is your user folder, such as `C:\Users\you`. If you use Antigravity in WSL mode, it is your home folder inside WSL.
