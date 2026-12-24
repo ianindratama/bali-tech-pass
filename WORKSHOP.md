@@ -8,7 +8,7 @@ Fell behind? Keep watching and jump in at the next lab. See [Catch up](#catch-up
 
 | What | Link |
 |---|---|
-| PRD: Student Promo | `TODO_PRD_1_LINK` |
+| PRD: Student Promo (makes your own copy) | `TODO_PRD_1_COPY_LINK` |
 | Test Cases: Student Promo (makes your own copy) | `TODO_SHEET_1_COPY_LINK` |
 | PRD: Student Promo, updated version for Lab 3 | `TODO_PRD_TRICK_LINK` |
 
@@ -34,17 +34,19 @@ You should see **3 passing tests**.
 
 ### 2. See the problem
 
+In your browser, sign in to the **personal Gmail** account you will use today. Open the **PRD: Student Promo** link and choose **Make a copy**. Only you can open your copy, just like a real internal spec.
+
 Open the folder in **Antigravity App**. Use the **Request Review** permission preset, so the agent asks before it changes anything outside your project. Then ask:
 
 ```text
-Read this PRD and summarize it: <PRD link>
+Read this PRD and summarize it: <link to your copy of the PRD>
 ```
 
 The agent has no approved way into your Google Docs yet.
 
 ### 3. Create your Google credentials
 
-Use a **personal Gmail** account.
+Use the **same personal Gmail** account.
 
 1. Open this link:
    ```text
@@ -103,7 +105,7 @@ Send these prompts one at a time, and read each answer before you continue.
 
 ```text
 Read this PRD and these test cases. Summarize the rules and list the test cases. Do not change any files yet.
-PRD: <PRD link>
+PRD: <link to your copy of the PRD>
 Test cases: <link to your copy of the Sheet>
 ```
 
@@ -302,7 +304,7 @@ git commit -m "wip"
 git switch lab-3-start
 ```
 
-Use `lab-3-start` for Lab 3 and `lab-4-start` for Lab 4. In Lab 4 from a catch-up branch, push that branch instead of `main`.
+Use `lab-3-start` for Lab 3 and `lab-4-start` for Lab 4. In Lab 4 from a catch-up branch, push that branch instead of `main`, and choose it as the **base** branch when you open the pull request.
 
 ## Something wrong?
 
