@@ -8,9 +8,9 @@ Fell behind? Keep watching and jump in at the next lab. See [Catch up](#catch-up
 
 | What | Link |
 |---|---|
-| PRD: Student Promo (makes your own copy) | <https://docs.google.com/document/d/18V2bK-wvSPjqAuZS1amjXe-4WQnWs2IDnXuk8VSAwOQ/copy> |
-| Test Cases: Student Promo (makes your own copy) | <https://docs.google.com/spreadsheets/d/1vHBFVgtG2MxB9bMVg1G2hLXaY-zwxmOXwXXSP2raQQo/copy> |
-| PRD: Student Promo, updated version for Lab 3 | <https://docs.google.com/document/d/1D1Obe8DvV4nyltcoVtnyxoZa_qO9nXY5eC8wu3D7Q9o/edit> |
+| PRD: Student Promo (makes your own copy) | <https://docs.google.com/document/d/19qy-q_TxIxebQBV6AA-wc9KTMcnHsSccUe4oQiEhw4I/copy> |
+| Test Cases: Student Promo (makes your own copy) | <https://docs.google.com/spreadsheets/d/1aiaJvvJOjCAB6qunYmwwPB1F4xWd9xoNmGqUMxf79MA/copy> |
+| PRD: Student Promo, updated version for Lab 3 | <https://docs.google.com/document/d/1vtetMGKy3JQfxe04-BzqiG2bqYZndqbWskmNyCN8kJQ/edit> |
 
 ---
 
