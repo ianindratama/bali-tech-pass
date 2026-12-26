@@ -11,6 +11,8 @@ Fell behind? Keep watching and jump in at the next lab. See [Catch up](#catch-up
 | PRD: Student Promo (makes your own copy) | <https://docs.google.com/document/d/19qy-q_TxIxebQBV6AA-wc9KTMcnHsSccUe4oQiEhw4I/copy> |
 | Test Cases: Student Promo (makes your own copy) | <https://docs.google.com/spreadsheets/d/1aiaJvvJOjCAB6qunYmwwPB1F4xWd9xoNmGqUMxf79MA/copy> |
 | PRD: Student Promo, updated version for Lab 3 | <https://docs.google.com/document/d/1vtetMGKy3JQfxe04-BzqiG2bqYZndqbWskmNyCN8kJQ/edit> |
+| PRD: Community Group Promo, for Lab 4 | <https://docs.google.com/document/d/1FEjvltUVNxG2Oe_DnutX1VvclzVYoXOig0v4oUSYlo8/edit> |
+| Test Cases: Community Group Promo, for Lab 4 (makes your own copy) | <https://docs.google.com/spreadsheets/d/1nNfQcSypSbKpucFFiKTXdGb4pnX-TxNq-9fTFeYuxyo/copy> |
 
 ---
 
@@ -283,7 +285,7 @@ A **hook** is code: it runs every time, but only blocks what it knows. A **rule*
 
 ## Lab 4: Scale
 
-**Problem:** wait for a message from the PM. The links for this lab appear on screen.
+**Problem:** the PM wants another feature, a discount for community groups. Will you type all those prompts again?
 
 ### 1. Create a skill
 
@@ -333,12 +335,12 @@ description: Builds a feature from a Google Docs PRD and checks it against test 
 
 ### 2. Use it
 
-Make a copy of the new test case Sheet. Start a **new chat**:
+Open the **Test Cases: Community Group Promo** link and choose **Make a copy**. Then start a **new chat**:
 
 ```text
 /spec-to-ship
-PRD: <new PRD link>
-Test cases: <link to your copy of the new Sheet>
+PRD: <link to the Community Group PRD>
+Test cases: <link to your copy of the Community Group Sheet>
 ```
 
 When it stops for you, check the changes and run the tests yourself. Then commit, skill included:
