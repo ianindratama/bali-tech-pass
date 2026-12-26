@@ -293,10 +293,31 @@ A **skill** is the prompts you already typed, saved in a file so the agent can f
 git switch -c feature/community-group
 ```
 
-Start a **new chat** and send all of this:
+Go back to your **Lab 2 chat**, where you built the student promo, and send:
+
+```text
+Turn the way we built the student promo in this chat into a skill I can reuse for any feature.
+Save it as .agents/skills/spec-to-ship/SKILL.md, with a name, a description that says when to use it, and numbered steps.
+Leave out anything that only fits this feature. Keep the point where you stop and wait for me to commit and sign off.
+```
+
+The agent wrote it, but you decide if it is good. Open the file and check:
+
+| Part | What to look for |
+|---|---|
+| **Name** | `spec-to-ship`. This is what you type to call it |
+| **Description** | Says *when* to use it, so the agent knows too |
+| **Steps** | Say *how* to work. No students, discounts, prices, links, or your name |
+| **The stop** | It waits for you before it changes the Sheet, and only you sign off |
+
+Something wrong? Tell the agent what to fix. A good skill describes **how you work**, so it fits the next feature too.
+
+#### Backup: use our version
+
+No Lab 2 chat, or is your skill not working? Start a **new chat** and send all of this:
 
 ````text
-Create the file .agents/skills/spec-to-ship/SKILL.md with exactly this content:
+Create or replace the file .agents/skills/spec-to-ship/SKILL.md with exactly this content:
 
 ---
 name: spec-to-ship
@@ -309,14 +330,6 @@ description: Builds a feature from a Google Docs PRD and checks it against test 
 4. Show me the code changes, the expected and actual result for every test case, and the exact Sheet cells you will change. Then stop and wait until I say the work is committed and which test cases I sign off.
 5. In one update, fill in `Actual Result`, `Dev Test Result`, and `Evidence` (the latest commit hash). Fill in `QA Sign-off` only for the test cases I signed off in this chat, with the name I gave. Leave the rest blank.
 ````
-
-Open the file and find its three parts:
-
-- **Name:** what you type to call it.
-- **Description:** how the agent knows *when* to use it.
-- **Steps:** *how* to do the work.
-
-Notice what is missing: students, discounts, and prices. The skill describes **how you work**, so it fits the next feature too.
 
 ### 2. Use it
 
@@ -343,7 +356,11 @@ Open your Sheet next to the chat, then reply with your own name:
 Committed. Sign off TC-05 to TC-08 as <your name>.
 ```
 
+Is a column still empty? Ask the agent to fill it in, then add the missing step to your skill.
+
 ### 3. Open a pull request
+
+Short on time? Watch this part on the screen, and try it later.
 
 ```bash
 git push origin main
