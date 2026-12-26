@@ -23,7 +23,7 @@ There is nothing to `npm install`. Run `npm test` and you should see 3 passing t
 | Path | What it is |
 |---|---|
 | `src/`, `tests/` | A small ticket-pricing app in TypeScript |
-| `AGENTS.md` | Rules the agent always follows in this project |
+| `AGENTS.md` | Rules the agent reads in every chat. You add one in Lab 3 |
 | `labs/` | Helper scripts for the labs, including the guard you turn on in Lab 3 |
 | `fixtures/` | Offline copies of the PRD and test cases |
 | `mcp_config.example.json` | MCP server settings without real credentials |
@@ -34,7 +34,7 @@ There is nothing to `npm install`. Run `npm test` and you should see 3 passing t
 |---|---|
 | `main` | Start of the workshop |
 | `lab-3-start` | Student promo finished |
-| `lab-4-start` | Student promo finished, guard on |
+| `lab-4-start` | Student promo finished, guard on, rule added |
 | `final` | Everything finished, including the skill |
 
 ## Know the limits
